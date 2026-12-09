@@ -11,6 +11,8 @@ A macOS menu bar app that displays your active ZMK keyboard layer in real time v
 - **Layer pill indicator** — floating indicator in the top-right corner shows current layer name and lock state
 - **Color-coded keys** — tap, hold, modifier-wrapped, and sticky keys are visually distinguished using a colorblind-safe palette
 - **Customizable layer names** — rename layers, add emoji, configure visibility (show only when locked, show momentary from locked)
+- **Per-layer placement and color** — choose for each layer whether it appears in the menu bar and/or the overlay, and give it a menu bar background color
+- **Launch at login** — one toggle in Settings; if the app is running from somewhere temporary it offers to install itself into Applications first
 - **Configurable hotkey** — set any keyboard shortcut to toggle the overlay
 - **ZMK keymap parser** — import your `.keymap` file to display your actual keybindings (physical layout is inferred automatically)
 

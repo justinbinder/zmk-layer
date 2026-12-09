@@ -33,9 +33,20 @@ final class HIDManager {
     }
 
     deinit {
-        if let manager {
-            IOHIDManagerClose(manager, IOOptionBits(kIOHIDOptionsTypeNone))
-        }
+        teardownHIDManager()
+    }
+
+    /// Closes and reopens the HID manager, e.g. after Input Monitoring is granted.
+    func restart() {
+        teardownHIDManager()
+        setupHIDManager()
+    }
+
+    private func teardownHIDManager() {
+        guard let manager else { return }
+        IOHIDManagerUnscheduleFromRunLoop(manager, CFRunLoopGetMain(), CFRunLoopMode.defaultMode.rawValue)
+        IOHIDManagerClose(manager, IOOptionBits(kIOHIDOptionsTypeNone))
+        self.manager = nil
     }
 
     // MARK: - Setup
